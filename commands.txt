@@ -1,0 +1,43 @@
+# -------------------------------
+# 1. Create and activate virtual environment
+# -------------------------------
+python -m venv .venv
+.venv\Scripts\activate
+
+# -------------------------------
+# 2. Install dependencies
+# -------------------------------
+pip install -r requirements.txt
+
+# -------------------------------
+# 3. Run Task 2 – Spark SQL Analysis
+# -------------------------------
+python task2_sql_analysis\task2_sql_analysis.py
+
+# -------------------------------
+# 4. Build Docker image for Spark (Task 3)
+# -------------------------------
+docker build -t manufacturing-spark .
+
+# -------------------------------
+# 5. Run Task 3 – PySpark ETL Pipeline (Docker)
+# -------------------------------
+docker run --rm ^
+  -v "%cd%:/app" ^
+  manufacturing-spark
+
+# -------------------------------
+# 6. Verify output files
+# -------------------------------
+dir output\csv
+dir output\parquet
+
+# -------------------------------
+# 7. Run unit tests (Task 4)
+# -------------------------------
+pytest tests/
+
+# -------------------------------
+# 8. Deactivate virtual environment
+# -------------------------------
+deactivate
